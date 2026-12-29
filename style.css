@@ -46,6 +46,18 @@ main{position:relative;min-height:0;display:grid}
 #stick i{position:absolute;inset:29px;border-radius:50%;background:var(--g);opacity:.88}
 [data-mode=walk] #stick{display:block}[data-mode=walk] #hint{bottom:142px;max-width:calc(100% - 28px)}.sheet #hint{display:none}
 #editbar{position:absolute;inset:54px 12px auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--clay);border-radius:var(--r);padding:6px 12px 6px 6px}#editbar p{flex:1;font-size:14px;line-height:1.45}
+/* وضع الشمس */
+#bSun{position:absolute;left:12px;bottom:66px;min-height:46px;display:flex;align-items:center;gap:6px;padding:4px 14px 4px 11px;border:1px solid var(--line);border-radius:23px;background:#fff;color:var(--g);font-weight:500}#bSun svg{width:21px;fill:none;stroke:var(--clay);stroke-width:2;stroke-linecap:round}#bSun[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}#bSun[aria-pressed=true] svg{stroke:#FFD79A}
+.sunon #bSun{display:none}.sunon #marks{opacity:.5}
+#compass{position:absolute;left:12px;top:56px;width:72px;height:72px;pointer-events:none}#compass>circle{fill:rgb(255 255 255/.9);stroke:var(--line)}#compass .n path{fill:var(--g)}#compass text{font:700 13px Plex,sans-serif;fill:var(--g)}#compass .s circle{fill:#F2A33A;stroke:#fff;stroke-width:1.5}
+#sunp{--h:44px;position:absolute;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:6px 12px 8px}
+#sunp .ss{display:flex;gap:5px;align-items:stretch}#sunp .ss button:not(.x){flex:1;min-width:0;min-height:var(--h);border:1px solid var(--line);border-radius:9px;background:#fff;padding:2px 3px;font-size:14px;font-weight:500;line-height:1.3;white-space:nowrap}#sunp .ss small{display:block;font-size:11.5px;font-weight:400;color:var(--mut)}#sunp .ss [aria-pressed=true]{background:var(--g)!important;border-color:var(--g)!important;color:#fff}#sunp .ss [aria-pressed=true] small{color:#fff}
+#sunDate{flex:none;width:44px;min-height:var(--h);border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 9px;font-size:16px;color:transparent;position:relative;overflow:hidden;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E5B57' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M8 3v4M16 3v4'/%3E%3C/svg%3E") center/22px no-repeat}#sunDate::-webkit-datetime-edit{opacity:0}#sunDate::-webkit-date-and-time-value{opacity:0}#sunDate::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+#sunp .x{width:40px;margin:0 -8px 0 -8px}
+#sunp .sh{display:flex;gap:12px;align-items:center;margin-top:5px}#sunp .sh>div{flex:1}#sunPlay{min-width:76px}
+#sunHour{display:block;width:100%;height:30px;margin:0;accent-color:var(--clay);cursor:pointer;touch-action:pan-y}#sunp .sr{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);line-height:1.2}
+#sunp .si{display:flex;align-items:baseline;gap:10px;margin-top:2px}#sunTime{font-size:19px;color:var(--g);line-height:1.4}#sunInfo{font-size:14px;color:var(--mut)}#sunRooms{font-size:14.5px;line-height:1.5;min-height:22px}
+.sunon #bHome{bottom:auto;top:134px;left:25px}.sunon #hint{display:none}.sunon #stick{bottom:calc(var(--sun,176px) + 14px)}.editing #compass{top:122px}.editing.sunon #bHome{top:200px}
 /* الأوضاع */
 #modes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#fff;padding:0 8px var(--sb);z-index:4}
 #modes button{min-height:52px;border:0;background:none;font-weight:500;color:var(--mut);border-top:3px solid transparent;margin-top:-1px}#modes button[aria-pressed=true]{color:var(--g);font-weight:700;border-color:var(--g)}
@@ -94,7 +106,7 @@ details{margin-top:8px}summary{min-height:44px;display:flex;align-items:center;c
   #brand{grid-area:1/1}#acts{grid-area:1/2}#stats{grid-row:2}
   #side{position:fixed;inset:auto 0 0;height:58dvh;border-radius:16px 16px 0 0;box-shadow:0 -4px 24px rgb(20 40 38/.18);z-index:10;display:none}.sheet #side{display:block}.tall #side{height:92dvh}
   #grip{position:sticky;top:0;z-index:3;display:block;width:100%;height:24px;border:0;background:#fff}#grip::after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#B9C6C2;margin:auto}.hd{top:24px}
-  .sheet #stick,.sheet #bHome{display:none}.sheet #rooms{display:none}.sheet #editbar{top:10px}.dragging #side{opacity:.25}
+  .sheet #stick,.sheet #bHome,.sheet #bSun,.sheet #sunp{display:none}.sheet #rooms{display:none}.sheet #editbar{top:10px}.dragging #side{opacity:.25}
   .sheet #toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}}
 @media(max-height:480px) and (max-width:899px){#prog{display:none}#stats{grid-area:1/2;justify-content:end}#acts{grid-area:1/3}#top{grid-template-columns:auto 1fr auto}.stat span{display:none}#side{height:70dvh}}
 /* الكمبيوتر: لوحة جانبية ثابتة */
@@ -104,6 +116,7 @@ details{margin-top:8px}summary{min-height:44px;display:flex;align-items:center;c
   #modes{position:fixed;bottom:18px;left:calc((100vw - 390px)/2);transform:translateX(-50%);grid-template-columns:repeat(3,118px);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px;box-shadow:0 3px 14px rgb(20 40 38/.14)}#modes button{min-height:44px;border:0;margin:0;border-radius:9px}#modes button[aria-pressed=true]{background:var(--g);color:#fff}#modes button:not([aria-pressed=true]):hover{background:var(--tint)}
   #hint,[data-mode=walk] #hint{bottom:84px}.li:hover{background:var(--tint)}#rooms{padding:12px 16px;flex-wrap:wrap}#editbar{inset:auto auto 84px 16px;width:min(470px,calc(100% - 32px))}.editing #hint{bottom:150px!important}#toast{bottom:88px;left:calc((100vw - 390px)/2)}
   .editing #toast{bottom:152px}
+  #bSun{bottom:18px;left:68px}#compass{top:112px;left:16px;width:84px;height:84px}.sunon #bHome{top:202px;left:35px}.editing.sunon #bHome{top:202px}.editing #compass{top:112px}#sunp{inset:auto auto 84px 50%;transform:translateX(-50%);width:min(600px,calc(100% - 32px));border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 14px rgb(20 40 38/.14);padding:10px 14px}#sunp .x{margin:0 0 0 -8px}.sunon #editbar{bottom:290px}.sunon #toast{bottom:300px!important}
   .pics button{height:270px}}
 @media(pointer:fine){#stick{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -21,6 +21,9 @@ for(const b of $('modes').children)b.onclick=()=>{if(matchMedia('(max-width:899p
 $('bHome').onclick=home;$('bList').onclick=async()=>{if(V.temp&&!await E.cancelNew())return;document.body.classList.contains('sheet')&&!V.sel?closePanel():openList()};
 chips(k=>{if(matchMedia('(max-width:899px)').matches&&!V.temp&&document.body.classList.contains('sheet'))closePanel();room(k)});
 
+// ---------- وضع الشمس: يُحمّل عند الطلب ----------
+$('bSun').onclick=async()=>{const b=$('bSun');if(b.disabled)return;b.disabled=true;try{const m=await import('./sun.js');b.disabled=false;await m.toggle();window.__app.sun=m}catch(e){console.error(e);toast('تعذّر تشغيل وضع الشمس. تأكد من الاتصال ثم أعد المحاولة.',true)}b.disabled=false};
+
 // ---------- القائمة الإضافية ----------
 const menu=$('menu');function hideMenu(){menu.hidden=true;$('bMenu').setAttribute('aria-expanded','false')}
 $('bMenu').onclick=e=>{e.stopPropagation();if(!menu.hidden)return hideMenu();const it=(t,f)=>el('button',{type:'button',role:'menuitem',textContent:t,onclick:()=>{hideMenu();f()}});
@@ -32,7 +35,7 @@ let lp;const br=$('brand');br.addEventListener('pointerdown',()=>{lp=setTimeout(
 // ---------- التشغيل ----------
 S.onchange=()=>{E.bar()};
 const byHash=()=>{const m=/^#issue-(\d+)$/i.exec(location.hash);return m&&S.issues.find(i=>num(i)===+m[1])};
-stats();setMode('plan');if(matchMedia('(min-width:900px)').matches)openListKeep();
+stats();setMode('plan');home();if(matchMedia('(min-width:900px)').matches)openListKeep();
 function openListKeep(){const h=location.hash;openList();if(h)history.replaceState(null,'',location.pathname+location.search+h)}
 const first=byHash();if(first){openIssue(first);fitInset();flyTo(first,true)}else if(/^#issue-/.test(location.hash))toast('هذه الملاحظة غير موجودة. ربما حُذفت.',true);
 E.resume();if(params.get('edit')==='1'&&!V.edit)E.login();

@@ -19,8 +19,8 @@ export function stats(){const n=v=>S.issues.filter(i=>i.status===v).length,fx=S.
 // ---------- اللوحة ----------
 let view='';
 function put(kind,...k){view=kind;$('panel').replaceChildren(...k.flat().filter(Boolean));document.body.classList.add('sheet');$('side').scrollTop=$('panel').scrollTop=0;fitInset()}
-export function fitInset(){if(wide.matches||!document.body.classList.contains('sheet')){setInset(0);return}const s=$('stage').getBoundingClientRect(),p=$('side').getBoundingClientRect();setInset(Math.max(0,Math.min(s.height*.8,s.bottom-p.top)))}
-new ResizeObserver(()=>V.L&&fitInset()).observe($('side'));wide.addEventListener('change',()=>{if(V.L){wide.matches&&!view&&openList();fitInset()}});
+export function fitInset(){$('stage').style.setProperty('--sun',$('sunp').offsetHeight+'px');if(wide.matches||!document.body.classList.contains('sheet')){const n=$('sunp');setInset(n.hidden?0:Math.max(0,$('stage').getBoundingClientRect().bottom-n.getBoundingClientRect().top));return}const s=$('stage').getBoundingClientRect(),p=$('side').getBoundingClientRect();setInset(Math.max(0,Math.min(s.height*.8,s.bottom-p.top)))}
+const ro=new ResizeObserver(()=>V.L&&fitInset());ro.observe($('side'));ro.observe($('sunp'));wide.addEventListener('change',()=>{if(V.L){wide.matches&&!view&&openList();fitInset()}});
 $('grip').onclick=()=>{document.body.classList.toggle('tall');fitInset()};
 const setHash=h=>{const u=location.pathname+location.search+(h?'#'+h:'');if(location.hash!==(h?'#'+h:''))history.replaceState(null,'',u)};
 export function closePanel(){V.sel=null;setHash('');if(wide.matches)return openList();view='';document.body.classList.remove('sheet','tall');fitInset();redraw()}

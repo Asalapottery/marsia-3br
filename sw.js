@@ -1,5 +1,5 @@
 // ذاكرة محلية بسيطة. غيّر الرقم عند تحديث الكود.
-const V='marsia-v6.0',KEEP=/\/(photos|thumbs|fonts|icons|lib)\//;
+const V='marsia-v7.0',KEEP=/\/(photos|thumbs|fonts|icons|lib)\//;
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('marsia-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
