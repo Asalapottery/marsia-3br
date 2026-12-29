@@ -14,10 +14,10 @@
    1.335
   ],
   "photos": [
-   "a_IMG_3804.jpg",
-   "a_IMG_3803.jpg"
+   "f2_IMG_3804.jpg",
+   "f2_IMG_3803.jpg"
   ],
-  "photo_best": "a_IMG_3804.jpg",
+  "photo_best": "f2_IMG_3804.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -29,7 +29,7 @@
   "room": "entrance",
   "element": "الجدار خلف الباب الرئيسي",
   "title": "الجدار مخروم خلف الباب الرئيسي",
-  "description": "ثقب من ضربة مقبض الباب. يحتاج معجون ودهان ومصد للباب.",
+  "description": "أصالة: الجدار مخروم خلف باب الشقة الرئيسي. متعب: صور الثقب نفسه.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -39,18 +39,19 @@
    1.07
   ],
   "photos": [
-   "a_IMG_3776.jpg",
-   "a_IMG_3775.jpg",
-   "m_IMG_5446.jpg",
-   "m_IMG_5468.jpg"
+   "f2_IMG_3776.jpg",
+   "f2_IMG_3775.jpg",
+   "f1_IMG_5446.jpg",
+   "f1_IMG_5468.jpg"
   ],
-  "photo_best": "a_IMG_3776.jpg",
+  "photo_best": "f2_IMG_3776.jpg",
   "defect": "Defect_Hole_Entrance",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N03",
@@ -67,9 +68,9 @@
    1.0
   ],
   "photos": [
-   "a_601F33B9-3791-4242-9A00-D8E6B8CC991C.jpg"
+   "f2_601F33B9-3791-4242-9A00-D8E6B8CC991C.jpg"
   ],
-  "photo_best": "a_601F33B9-3791-4242-9A00-D8E6B8CC991C.jpg",
+  "photo_best": "f2_601F33B9-3791-4242-9A00-D8E6B8CC991C.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -91,9 +92,9 @@
    0.83
   ],
   "photos": [
-   "m_IMG_5449.jpg"
+   "f1_IMG_5449.jpg"
   ],
-  "photo_best": "m_IMG_5449.jpg",
+  "photo_best": "f1_IMG_5449.jpg",
   "needs_review": true,
   "defect": "Defect_Overflow_GuestWC",
   "date": "2026-12-21",
@@ -107,7 +108,7 @@
   "room": "guest_wc",
   "element": "المرحاض والسيفون",
   "title": "المرحاض وسخ والسيفون ضعيف",
-  "description": "المرحاض وسخ، والسيفون لا يعمل كما يجب والسحب ضعيف جدًا، وضغط الماء منخفض، والمحبس هامل.",
+  "description": "متعب: المرحاض وسخ، وضغط الماء منخفض، والمحبس هامل. أصالة: السيفون لا يعمل وسحبه ضعيف جدًا، ودفع الماء ضعيف.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -117,14 +118,15 @@
    0.76
   ],
   "photos": [
-   "a_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg"
+   "f2_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg"
   ],
-  "photo_best": "a_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg",
+  "photo_best": "f2_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N06",
@@ -141,9 +143,9 @@
    0.72
   ],
   "photos": [
-   "a_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg"
+   "f2_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg"
   ],
-  "photo_best": "a_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg",
+  "photo_best": "f2_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -165,9 +167,9 @@
    0.02
   ],
   "photos": [
-   "a_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg"
+   "f2_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg"
   ],
-  "photo_best": "a_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg",
+  "photo_best": "f2_59127504-5DB5-4CF1-9236-9E7404B5E01B.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -204,7 +206,7 @@
   "room": "living",
   "element": "البلاط",
   "title": "بلاطة مكسورة عند بداية الممر",
-  "description": "بلاطة أرضية مكسورة (نقرة في وجهها) في الصالة عند بداية الممر المؤدي للغرف.",
+  "description": "بلاطة مكسورة في الصالة عند الدخول لقسم الغرف، بداية الممر.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -214,24 +216,25 @@
    0.02
   ],
   "photos": [
-   "a_IMG_3843.jpg",
-   "m_IMG_5474.jpg",
-   "a_IMG_3844.jpg"
+   "f2_IMG_3843.jpg",
+   "f1_IMG_5474.jpg",
+   "f2_IMG_3844.jpg"
   ],
-  "photo_best": "a_IMG_3843.jpg",
+  "photo_best": "f2_IMG_3843.jpg",
   "defect": "Tile_Living_Dent",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 3 صف 7، وصفحتا 2 و7"
  },
  {
   "id": "N10",
   "room": "living",
   "element": "النوافذ",
-  "title": "طعجات في إطار الألمنيوم ومقبض النافذة اليمنى مائل",
-  "description": "دقات وطعجات في زوايا إطارات نوافذ المعيشة، ومقبض النافذة اليمنى مائل.",
+  "title": "طعجات في إطارات النوافذ ومقبض النافذة اليمنى هامل",
+  "description": "متعب: دقات وطعجات في الإطار. أصالة: النوافذ فيها طعجات من الزوايا، ومقبض النافذة اليمنى هامل ومائل.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -241,21 +244,22 @@
    1.8
   ],
   "photos": [
-   "a_IMG_3811.jpg",
-   "a_IMG_3812.jpg",
-   "a_IMG_3807.jpg",
-   "a_IMG_3808.jpg",
-   "a_IMG_3806.jpg",
-   "a_IMG_3809.jpg",
-   "a_IMG_3810.jpg"
+   "f2_IMG_3811.jpg",
+   "f2_IMG_3812.jpg",
+   "f2_IMG_3807.jpg",
+   "f2_IMG_3808.jpg",
+   "f2_IMG_3806.jpg",
+   "f2_IMG_3809.jpg",
+   "f2_IMG_3810.jpg"
   ],
-  "photo_best": "a_IMG_3811.jpg",
+  "photo_best": "f2_IMG_3811.jpg",
   "defect": "Defect_Dent_Window_Living_1",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 3 صف 5، وصفحتا 4 و7"
  },
  {
   "id": "N11",
@@ -272,9 +276,9 @@
    3.03
   ],
   "photos": [
-   "a_A9AE2F9F-9851-4F26-B4FA-CE2ADAAA12DD.jpg"
+   "f2_A9AE2F9F-9851-4F26-B4FA-CE2ADAAA12DD.jpg"
   ],
-  "photo_best": "a_A9AE2F9F-9851-4F26-B4FA-CE2ADAAA12DD.jpg",
+  "photo_best": "f2_A9AE2F9F-9851-4F26-B4FA-CE2ADAAA12DD.jpg",
   "position_approx": true,
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
@@ -287,7 +291,7 @@
   "room": "kitchen",
   "element": "المجلى",
   "title": "ضغط الماء ضعيف وفيه هواء",
-  "description": "ضغط الماء ضعيف ويخرج معه هواء.",
+  "description": "متعب: ضغط الماء ضعيف وفيه هواء. أصالة: دفع الماء ضعيف.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -297,21 +301,22 @@
    0.56
   ],
   "photos": [
-   "a_IMG_3802.jpg"
+   "f2_IMG_3802.jpg"
   ],
-  "photo_best": "a_IMG_3802.jpg",
+  "photo_best": "f2_IMG_3802.jpg",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N13",
   "room": "kitchen",
   "element": "الجدار تحت خلاط المجلى",
-  "title": "دهان متقشر وبقع رطوبة تحت المجلى",
-  "description": "دهان الجدار متقشر ومنتفخ أسفل نقاط المجلى مع بقع رطوبة. يلزم فحص مصدر الرطوبة قبل الدهان.",
+  "title": "رطوبة ودهان متقشر في الجدار مكان المجلى",
+  "description": "متعب: الجدار أسفل خلاط المجلى متقشر الدهان. أصالة: الجدار فيه رطوبة مكان المجلى، وبقع رطوبة في المطبخ. احتمال تسريب: يلزم فحص مصدر الماء قبل الدهان.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -321,19 +326,20 @@
    0.2
   ],
   "photos": [
-   "m_IMG_5451.jpg",
-   "m_IMG_5452.jpg",
-   "m_IMG_5453.jpg",
-   "m_IMG_5454.jpg",
-   "m_IMG_5450.jpg"
+   "f1_IMG_5451.jpg",
+   "f1_IMG_5452.jpg",
+   "f1_IMG_5453.jpg",
+   "f1_IMG_5454.jpg",
+   "f1_IMG_5450.jpg"
   ],
-  "photo_best": "m_IMG_5451.jpg",
+  "photo_best": "f1_IMG_5451.jpg",
   "defect": "Defect_Peel_Kitchen",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 3 صف 8، وصفحة 7"
  },
  {
   "id": "N14",
@@ -350,10 +356,10 @@
    2.56
   ],
   "photos": [
-   "a_IMG_3777.jpg",
-   "m_IMG_5455.jpg"
+   "f2_IMG_3777.jpg",
+   "f1_IMG_5455.jpg"
   ],
-  "photo_best": "a_IMG_3777.jpg",
+  "photo_best": "f2_IMG_3777.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -364,8 +370,8 @@
   "id": "N15",
   "room": "laundry",
   "element": "الصفاية",
-  "title": "الصفاية معفّنة ولا تُقفل",
-  "description": "الصفاية لا تُقفل وعليها عفن، تحتاج تنظيفًا وتغيير الغطاء.",
+  "title": "الصفاية معفّنة وجزء منها مفتوح ولا تُقفل",
+  "description": "متعب: الصفاية لا تُقفل وتحتاج تغييرًا. أصالة: جزء منها مفتوح، وهي معفّنة.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -375,24 +381,25 @@
    0.02
   ],
   "photos": [
-   "a_IMG_3865.jpg",
-   "a_IMG_3813.jpg",
-   "a_IMG_3780.jpg"
+   "f2_IMG_3865.jpg",
+   "f2_IMG_3813.jpg",
+   "f2_IMG_3780.jpg"
   ],
-  "photo_best": "a_IMG_3865.jpg",
+  "photo_best": "f2_IMG_3865.jpg",
   "defect": "Defect_Drain_Laundry_Mold",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 4 صف 4، وصفحة 7"
  },
  {
   "id": "N16",
   "room": "laundry",
   "element": "الجدار",
   "title": "تقشر الدهان",
-  "description": "دهان جدار الغسيل متقشر. لا توجد صورة تُظهر التقشر بوضوح، فالمكان تقديري عند نقاط الغسالة.",
+  "description": "تقشر الدهان في منطقة الغسيل. لا توجد صورة تُظهره، والمكان تقديري عند نقاط الغسالة.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -406,12 +413,13 @@
   "position_approx": true,
   "defect": "Defect_Peel_Laundry",
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
   "after_photos": [],
   "drawn_from_description": true,
-  "render": "r_N16.jpg"
+  "render": "r_N16.jpg",
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N17",
@@ -428,11 +436,11 @@
    0.61
   ],
   "photos": [
-   "m_IMG_5435.jpg",
-   "a_51C6C027-1D64-4970-993B-6C7AAEFB044B.jpg",
-   "a_IMG_3780.jpg"
+   "f1_IMG_5435.jpg",
+   "f2_51C6C027-1D64-4970-993B-6C7AAEFB044B.jpg",
+   "f2_IMG_3780.jpg"
   ],
-  "photo_best": "m_IMG_5435.jpg",
+  "photo_best": "f1_IMG_5435.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -454,11 +462,11 @@
    0.02
   ],
   "photos": [
-   "m_IMG_5466.jpg",
-   "m_IMG_5459.jpg",
-   "m_IMG_5467.jpg"
+   "f1_IMG_5466.jpg",
+   "f1_IMG_5459.jpg",
+   "f1_IMG_5467.jpg"
   ],
-  "photo_best": "m_IMG_5466.jpg",
+  "photo_best": "f1_IMG_5466.jpg",
   "defect": "Tile_Storage_R3C2",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
@@ -481,11 +489,11 @@
    1.05
   ],
   "photos": [
-   "m_IMG_5460.jpg",
-   "m_IMG_5461.jpg",
-   "m_IMG_5458.jpg"
+   "f1_IMG_5460.jpg",
+   "f1_IMG_5461.jpg",
+   "f1_IMG_5458.jpg"
   ],
-  "photo_best": "m_IMG_5460.jpg",
+  "photo_best": "f1_IMG_5460.jpg",
   "defect": "Defect_Scratch_Door_Storage",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
@@ -498,7 +506,7 @@
   "room": "storage",
   "element": "الترويبة",
   "title": "فراغات بين البلاطات وبعضها بلا ترويبة",
-  "description": "فراغات غامقة في زوايا النعلة وبين البلاط. الملاحظة عامة وتشمل كل مكان يظهر فيه نقص الترويبة، ومنه دورات المياه.",
+  "description": "متعب: فتحات بين البلاطات في المخزن تحتاج ترويبة. أصالة: فراغات بين البلاطات وبعضها بلا ترويبة. ملاحظته عامة لكل الشقة، ومنها دورات المياه.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -508,18 +516,19 @@
    0.06
   ],
   "photos": [
-   "m_IMG_5463.jpg",
-   "m_IMG_5464.jpg",
-   "m_IMG_5465.jpg",
-   "m_IMG_5462.jpg"
+   "f1_IMG_5463.jpg",
+   "f1_IMG_5464.jpg",
+   "f1_IMG_5465.jpg",
+   "f1_IMG_5462.jpg"
   ],
-  "photo_best": "m_IMG_5463.jpg",
+  "photo_best": "f1_IMG_5463.jpg",
   "defect": "Defect_MissingGrout_Storage",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N21",
@@ -536,9 +545,9 @@
    2.58
   ],
   "photos": [
-   "a_IMG_3820.jpg"
+   "f2_IMG_3820.jpg"
   ],
-  "photo_best": "a_IMG_3820.jpg",
+  "photo_best": "f2_IMG_3820.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -549,8 +558,8 @@
   "id": "N22",
   "room": "bed1",
   "element": "النافذة",
-  "title": "طعجات وعزل زائد في إطار النافذة",
-  "description": "طعجات وخدوش في الألمنيوم، ومادة عزل متقشرة في الزوايا.",
+  "title": "طعجات في إطار النافذة",
+  "description": "جميع النوافذ فيها طعجات من الزوايا. هنا طعجات ظاهرة في الألمنيوم.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -560,46 +569,20 @@
    1.8
   ],
   "photos": [
-   "a_IMG_3814.jpg",
-   "a_IMG_3815.jpg",
-   "a_IMG_3816.jpg",
-   "a_IMG_3817.jpg",
-   "a_IMG_3818.jpg"
+   "f2_IMG_3814.jpg",
+   "f2_IMG_3815.jpg",
+   "f2_IMG_3816.jpg",
+   "f2_IMG_3817.jpg",
+   "f2_IMG_3818.jpg"
   ],
-  "photo_best": "a_IMG_3814.jpg",
+  "photo_best": "f2_IMG_3814.jpg",
   "defect": "Defect_Dent_Window_Bed1",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
- },
- {
-  "id": "N23",
-  "room": "bed1",
-  "element": "الجدار",
-  "title": "خدوش في دهان الجدار",
-  "description": "خدوش خفيفة في الدهان. الغرفة تحتاج تأكيد.",
-  "severity": "منخفضة",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -4.38,
-   6.1,
-   1.3
-  ],
-  "photos": [
-   "a_IMG_3819.jpg"
-  ],
-  "photo_best": "a_IMG_3819.jpg",
-  "position_approx": true,
-  "needs_review": true,
-  "defect": "Defect_Scratch_Wall_Bed1",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N24",
@@ -616,9 +599,9 @@
    2.6
   ],
   "photos": [
-   "a_IMG_3822.jpg"
+   "f2_IMG_3822.jpg"
   ],
-  "photo_best": "a_IMG_3822.jpg",
+  "photo_best": "f2_IMG_3822.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -630,7 +613,7 @@
   "room": "bed2",
   "element": "البلاط",
   "title": "بلاطة مخدوشة عند النافذة مباشرة",
-  "description": "خدوش سوداء على البلاطة الملاصقة للنافذة.",
+  "description": "البلاطة الملاصقة للنافذة مخدوشة، وهي آثار تركيب النافذة. الغرفة مؤكدة: حوض الزرع نفسه يظهر من نافذة هذه الغرفة في الصورة 31232FB4.",
   "severity": "منخفضة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -640,23 +623,24 @@
    0.02
   ],
   "photos": [
-   "a_IMG_3863.jpg",
-   "a_IMG_3862.jpg"
+   "f2_IMG_3863.jpg",
+   "f2_IMG_3862.jpg"
   ],
-  "photo_best": "a_IMG_3863.jpg",
+  "photo_best": "f2_IMG_3863.jpg",
   "defect": "Defect_Scuff_Tile_Bed2",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 4 صف 6، وصفحتا 2 و7"
  },
  {
   "id": "N26",
   "room": "bed2",
   "element": "النافذة",
-  "title": "طعجة وعزل زائد في إطار النافذة",
-  "description": "عزل زائد وطعجة في زاوية الإطار.",
+  "title": "طعجة في إطار النافذة",
+  "description": "جميع النوافذ فيها طعجات من الزوايا. هنا طعجة في زاوية الإطار.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -666,15 +650,16 @@
    1.0
   ],
   "photos": [
-   "a_IMG_3864.jpg"
+   "f2_IMG_3864.jpg"
   ],
-  "photo_best": "a_IMG_3864.jpg",
+  "photo_best": "f2_IMG_3864.jpg",
   "defect": "Defect_Dent_Window_Bed2",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N27",
@@ -691,12 +676,12 @@
    0.0
   ],
   "photos": [
-   "m_IMG_5469.jpg",
-   "m_IMG_5470.jpg",
-   "a_IMG_3799.jpg",
-   "a_IMG_3798.jpg"
+   "f1_IMG_5469.jpg",
+   "f1_IMG_5470.jpg",
+   "f2_IMG_3799.jpg",
+   "f2_IMG_3798.jpg"
   ],
-  "photo_best": "m_IMG_5469.jpg",
+  "photo_best": "f1_IMG_5469.jpg",
   "defect": "Defect_Cement_Void_Bath",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
@@ -719,13 +704,13 @@
    0.02
   ],
   "photos": [
-   "a_IMG_3828.jpg",
-   "m_IMG_5438.jpg",
-   "m_IMG_5439.jpg",
-   "m_IMG_5440.jpg",
-   "a_IMG_3797.jpg"
+   "f2_IMG_3828.jpg",
+   "f1_IMG_5438.jpg",
+   "f1_IMG_5439.jpg",
+   "f1_IMG_5440.jpg",
+   "f2_IMG_3797.jpg"
   ],
-  "photo_best": "a_IMG_3828.jpg",
+  "photo_best": "f2_IMG_3828.jpg",
   "defect": "Defect_Rust_Drain_Bath",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
@@ -738,7 +723,7 @@
   "room": "bath",
   "element": "المغسلة والدش والسيفون",
   "title": "ضغط الماء منخفض والسيفون ضعيف",
-  "description": "ضغط الماء منخفض في المغسلة والدش، والسيفون لا يعمل كما يجب والسحب ضعيف جدًا.",
+  "description": "متعب: الضغط منخفض في المغسلة والدش. أصالة: السيفون لا يعمل وسحبه ضعيف جدًا، ودفع الماء ضعيف.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -748,21 +733,22 @@
    1.0
   ],
   "photos": [
-   "a_IMG_3825.jpg"
+   "f2_IMG_3825.jpg"
   ],
-  "photo_best": "a_IMG_3825.jpg",
+  "photo_best": "f2_IMG_3825.jpg",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N30",
   "room": "bath",
   "element": "خلف المرحاض",
-  "title": "أرضية مكشوفة خلف المرحاض",
-  "description": "فراغ وبقايا مواد خلف المرحاض، والأسمنت ظاهر.",
+  "title": "لا يوجد سيراميك خلف المرحاض",
+  "description": "الأرضية خلف المرحاض بلا سيراميك والأسمنت ظاهر. النص لا يسمّي الحمام، والصور من الحمام العام.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -772,49 +758,25 @@
    0.02
   ],
   "photos": [
-   "a_IMG_3833.jpg",
-   "a_IMG_3834.jpg",
-   "a_IMG_3832.jpg"
+   "f2_IMG_3833.jpg",
+   "f2_IMG_3834.jpg",
+   "f2_IMG_3832.jpg"
   ],
-  "photo_best": "a_IMG_3833.jpg",
+  "photo_best": "f2_IMG_3833.jpg",
   "defect": "Defect_Rubble_Bath",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
- },
- {
-  "id": "N31",
-  "room": "bath",
-  "element": "الرف الرخامي",
-  "title": "فراغ تحت الرف الرخامي",
-  "description": "فراغ والأسمنت مكشوف بين الرف الرخامي والبلاط فوق المرحاض.",
-  "severity": "عالية",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -9.46,
-   1.4,
-   0.82
-  ],
-  "photos": [
-   "a_IMG_3827.jpg",
-   "a_IMG_3826.jpg"
-  ],
-  "photo_best": "a_IMG_3827.jpg",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 2، نص عام، ومكرر في 7"
  },
  {
   "id": "N32",
   "room": "bath",
   "element": "أرضية الدش",
-  "title": "ترويبة ناقصة وبقع في أرضية الدش",
-  "description": "ترويبة ناقصة عند التقاء الجدار بالأرضية، واتساخ وصدأ حول قاعدة الزجاج.",
+  "title": "فراغات في البلاط تحتاج ترويبة",
+  "description": "البلاط فيه فراغات يحتاج ترويبة. أوضحها عند التقاء الجدار بأرضية الدش، وعند عتبة الباب.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -824,24 +786,26 @@
    0.02
   ],
   "photos": [
-   "a_IMG_3830.jpg",
-   "a_IMG_3829.jpg",
-   "a_IMG_3831.jpg"
+   "f2_IMG_3830.jpg",
+   "f2_IMG_3829.jpg",
+   "f2_IMG_3831.jpg",
+   "f2_IMG_3835.jpg"
   ],
-  "photo_best": "a_IMG_3830.jpg",
+  "photo_best": "f2_IMG_3830.jpg",
   "defect": "Defect_MissingGrout_Shower_Bath",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 5 صف 6، الحمام العام"
  },
  {
   "id": "N33",
   "room": "bath",
-  "element": "بلاط الجدار",
-  "title": "كسر في البلاط خلف حامل الكأس",
-  "description": "كسر في زاوية البلاطة وترويبة ناقصة خلف حامل الكأس بجانب المرآة.",
+  "element": "بلاط الجدار عند المغسلة",
+  "title": "كسر في بلاط الجدار عند المغسلة",
+  "description": "كسر في زاوية بلاطة الجدار عند المغسلة، خلف حامل الكوب.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -851,43 +815,19 @@
    0.92
   ],
   "photos": [
-   "m_IMG_5441.jpg",
-   "a_IMG_3823.jpg",
-   "a_IMG_3824.jpg",
-   "m_IMG_5442.jpg"
+   "f1_IMG_5441.jpg",
+   "f2_IMG_3823.jpg",
+   "f2_IMG_3824.jpg",
+   "f1_IMG_5442.jpg"
   ],
-  "photo_best": "m_IMG_5441.jpg",
+  "photo_best": "f1_IMG_5441.jpg",
   "defect": "Defect_Crack_CupHolder_Bath",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
- },
- {
-  "id": "N34",
-  "room": "bath",
-  "element": "عتبة الباب",
-  "title": "فاصل مفتوح عند العتبة",
-  "description": "فاصل غامق مفتوح بين رخام العتبة وبلاط الحمام، يحتاج ترويبة.",
-  "severity": "منخفضة",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -8.55,
-   2.375,
-   0.02
-  ],
-  "photos": [
-   "a_IMG_3835.jpg"
-  ],
-  "photo_best": "a_IMG_3835.jpg",
-  "defect": "Defect_ThresholdGap_Bath",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 5 صف 6، الحمام العام"
  },
  {
   "id": "N35",
@@ -904,9 +844,9 @@
    2.31
   ],
   "photos": [
-   "a_672257FC-71BE-4058-8BC7-2917879493C3.jpg"
+   "f2_672257FC-71BE-4058-8BC7-2917879493C3.jpg"
   ],
-  "photo_best": "a_672257FC-71BE-4058-8BC7-2917879493C3.jpg",
+  "photo_best": "f2_672257FC-71BE-4058-8BC7-2917879493C3.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -917,8 +857,8 @@
   "id": "N36",
   "room": "master",
   "element": "الباب",
-  "title": "المقبض والمفاتيح لا تعمل",
-  "description": "مقبض الباب وقفله ومفاتيحه لا تعمل.",
+  "title": "مقبض الباب والمفاتيح لا تعمل",
+  "description": "مقبض باب الغرفة لا يعمل، والمفاتيح لا تعمل.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -928,22 +868,23 @@
    1.0
   ],
   "photos": [
-   "m_IMG_5443.jpg",
-   "m_IMG_5444.jpg"
+   "f1_IMG_5443.jpg",
+   "f1_IMG_5444.jpg"
   ],
-  "photo_best": "m_IMG_5443.jpg",
+  "photo_best": "f1_IMG_5443.jpg",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 5 صف 3، وصفحات 2 و3 و4 و7"
  },
  {
   "id": "N37",
   "room": "master",
   "element": "الجدار خلف الباب",
   "title": "الجدار مخروم خلف الباب",
-  "description": "ثقب من ضربة المقبض خلف باب الغرفة.",
+  "description": "الجدار مخروم خلف باب الغرفة.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -957,19 +898,20 @@
   "position_approx": true,
   "defect": "Defect_Hole_Master",
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
   "after_photos": [],
   "drawn_from_description": true,
-  "render": "r_N37.jpg"
+  "render": "r_N37.jpg",
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N38",
   "room": "master",
   "element": "النافذة",
-  "title": "طعجة في إطار الألمنيوم",
-  "description": "طعجة ظاهرة في زاوية إطار النافذة.",
+  "title": "طعجة في إطار النافذة",
+  "description": "جميع النوافذ فيها طعجات من الزوايا. هنا طعجة ظاهرة في زاوية الإطار.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -979,96 +921,18 @@
    1.8
   ],
   "photos": [
-   "a_IMG_3856.jpg",
-   "a_IMG_3855.jpg",
-   "a_IMG_3857.jpg"
+   "f2_IMG_3856.jpg",
+   "f2_IMG_3855.jpg",
+   "f2_IMG_3857.jpg"
   ],
-  "photo_best": "a_IMG_3856.jpg",
+  "photo_best": "f2_IMG_3856.jpg",
   "defect": "Defect_Dent_Window_Master",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
- },
- {
-  "id": "N39",
-  "room": "master",
-  "element": "أسفل النافذة",
-  "title": "تشطيب ناقص عند زاوية النافذة",
-  "description": "تشطيب خشن وناقص بين النعلة وإطار الألمنيوم أسفل النافذة.",
-  "severity": "متوسطة",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -12.9,
-   3.67,
-   0.06
-  ],
-  "photos": [
-   "a_IMG_3841.jpg",
-   "a_IMG_3840.jpg"
-  ],
-  "photo_best": "a_IMG_3841.jpg",
-  "defect": "Defect_SillCorner_Master",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
- },
- {
-  "id": "N40",
-  "room": "master",
-  "element": "النعلة",
-  "title": "فراغ بين النعلة والأرضية",
-  "description": "ترويبة ناقصة بين النعلة والأرضية بجانب النافذة.",
-  "severity": "منخفضة",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -13.25,
-   3.66,
-   0.01
-  ],
-  "photos": [
-   "a_IMG_3839.jpg",
-   "a_IMG_3838.jpg"
-  ],
-  "photo_best": "a_IMG_3839.jpg",
-  "defect": "Defect_SkirtingGap_Master",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
- },
- {
-  "id": "N41",
-  "room": "master",
-  "element": "حافة الجدار",
-  "title": "كسر في حافة الجدار قرب الباب",
-  "description": "ضربات في زاوية الجدار البارزة بجانب الباب، تحتاج معجون ودهان.",
-  "severity": "منخفضة",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -10.41,
-   3.465,
-   1.1
-  ],
-  "photos": [
-   "m_IMG_5445.jpg",
-   "a_IMG_3836.jpg",
-   "a_IMG_3837.jpg"
-  ],
-  "photo_best": "m_IMG_5445.jpg",
-  "defect": "Defect_ColumnEdge_Master",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N42",
@@ -1085,11 +949,11 @@
    0.3
   ],
   "photos": [
-   "m_IMG_5479.jpg",
-   "m_IMG_5478.jpg",
-   "m_IMG_5477.jpg"
+   "f1_IMG_5479.jpg",
+   "f1_IMG_5478.jpg",
+   "f1_IMG_5477.jpg"
   ],
-  "photo_best": "m_IMG_5479.jpg",
+  "photo_best": "f1_IMG_5479.jpg",
   "position_approx": true,
   "needs_review": true,
   "date": "2026-12-21",
@@ -1103,7 +967,7 @@
   "room": "master_bath",
   "element": "الشطاف",
   "title": "تهريب في الشطاف",
-  "description": "الشطاف يهرّب الماء.",
+  "description": "تهريب ماء في شطاف حمام الرئيسية.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1113,71 +977,51 @@
    0.72
   ],
   "photos": [
-   "a_IMG_3850.jpg"
+   "f2_IMG_3850.jpg"
   ],
-  "photo_best": "a_IMG_3850.jpg",
+  "photo_best": "f2_IMG_3850.jpg",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N44",
   "room": "master_bath",
   "element": "الجدار خلف المرحاض والسيفون",
-  "title": "فراغ كبير والأسمنت ظاهر خلف المرحاض",
-  "description": "فراغ كبير واضح في الجدار خلف المرحاض والسيفون، بلا بلاط ولا ترويبة.",
+  "title": "فراغ كبير خلف السيفون والأسمنت ظاهر",
+  "description": "الجدار خلف المرحاض والسيفون فيه فراغ كبير، والأسمنت ظاهر بلا بلاط ولا ترويبة. الظاهر في الصور تحت الرف الرخامي.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "أصالة",
   "position": [
-   -10.92,
-   -1.42,
-   0.3
+   -11.1,
+   -1.41,
+   0.84
   ],
-  "photos": [],
-  "needs_photo": true,
+  "photos": [
+   "f2_IMG_3846.jpg",
+   "f2_IMG_3845.jpg"
+  ],
   "defect": "Defect_WallVoid_MasterBath",
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
   "after_photos": [],
   "drawn_from_description": true,
-  "render": "r_N44.jpg"
- },
- {
-  "id": "N45",
-  "room": "master_bath",
-  "element": "الأرضية خلف المرحاض",
-  "title": "لا يوجد سيراميك خلف المرحاض",
-  "description": "الأرضية خلف المرحاض بلا سيراميك.",
-  "severity": "عالية",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -11.05,
-   -1.39,
-   0.0
-  ],
-  "photos": [],
-  "defect": "Defect_Cement_BehindToilet_MB",
-  "needs_photo": true,
-  "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": [],
-  "drawn_from_description": true,
-  "render": "r_N45.jpg"
+  "render": "r_N44.jpg",
+  "form_ref": "صفحة 5 صف 8، وصفحتا 2 و7",
+  "photo_best": "f2_IMG_3846.jpg"
  },
  {
   "id": "N46",
   "room": "master_bath",
   "element": "أرضية يسار المغسلة",
-  "title": "لا يوجد بلاط يسار المغسلة وتحتها",
-  "description": "لا يوجد بلاط على الأرضية بجانب المغسلة من اليسار وتحتها.",
+  "title": "لا توجد بلاطة تحت المغسلة وعلى يسارها",
+  "description": "لا يوجد بلاط على الأرضية تحت المغسلة وبجانبها من اليسار.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1190,19 +1034,20 @@
   "defect": "Defect_Cement_LeftOfBasin_MB",
   "needs_photo": true,
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
   "after_photos": [],
   "drawn_from_description": true,
-  "render": "r_N46.jpg"
+  "render": "r_N46.jpg",
+  "form_ref": "صفحة 5 صف 8، وصفحتا 2 و7"
  },
  {
   "id": "N47",
   "room": "master_bath",
   "element": "المياه والسيفون",
-  "title": "ضغط الماء منخفض والسيفون ضعيف",
-  "description": "ضغط الماء منخفض، والسيفون لا يعمل كما يجب والسحب ضعيف جدًا.",
+  "title": "السيفون لا يعمل وضغط الماء منخفض",
+  "description": "متعب: الضغط منخفض. أصالة: سيفون المرحاض لا يعمل وسحبه ضعيف جدًا، ودفع الماء ضعيف.",
   "severity": "عالية",
   "status": "مفتوحة",
   "source": "متعب + أصالة",
@@ -1212,46 +1057,22 @@
    1.08
   ],
   "photos": [
-   "a_IMG_3795.jpg"
+   "f2_IMG_3795.jpg"
   ],
-  "photo_best": "a_IMG_3795.jpg",
+  "photo_best": "f2_IMG_3795.jpg",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
- },
- {
-  "id": "N48",
-  "room": "master_bath",
-  "element": "الرف الرخامي",
-  "title": "فراغ تحت الرف الرخامي",
-  "description": "فراغ والأسمنت مكشوف تحت الرف الرخامي، وترويبة ناقصة بين البلاط أسفله.",
-  "severity": "عالية",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -11.1,
-   -1.41,
-   0.84
-  ],
-  "photos": [
-   "a_IMG_3846.jpg",
-   "a_IMG_3845.jpg"
-  ],
-  "photo_best": "a_IMG_3846.jpg",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 5 صف 8، وصفحة 7"
  },
  {
   "id": "N49",
   "room": "master_bath",
   "element": "المغسلة",
   "title": "المغسلة مكسورة من الزوايا",
-  "description": "رخام المغسلة مكسور من الزوايا.",
+  "description": "مغسلة الحمام الرئيسي مكسورة من الزوايا.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1261,48 +1082,23 @@
    0.81
   ],
   "photos": [
-   "a_IMG_3868.jpg"
+   "f2_IMG_3868.jpg"
   ],
-  "photo_best": "a_IMG_3868.jpg",
+  "photo_best": "f2_IMG_3868.jpg",
   "defect": "Defect_Chip_Counter_MasterBath",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
- },
- {
-  "id": "N50",
-  "room": "master_bath",
-  "element": "رخام المغسلة",
-  "title": "فواصل مفتوحة في رخام المغسلة",
-  "description": "فراغ بين الرخام وإطار الباب، وفاصل بين سطح الرخام وواجهته.",
-  "severity": "متوسطة",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -12.12,
-   -1.06,
-   0.8
-  ],
-  "photos": [
-   "a_IMG_3851.jpg",
-   "a_IMG_3868.jpg"
-  ],
-  "photo_best": "a_IMG_3851.jpg",
-  "defect": "Defect_Gap_Counter_MasterBath",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N51",
   "room": "master_bath",
   "element": "بلاط الجدار",
   "title": "بلاطة مكسورة خلف إكسسوار الكوب",
-  "description": "بلاطة مكسورة خلف إكسسوار الكوب. الصور الموجودة لكسر مشابه تخص الحمام العام، لذلك تلزم صورة لهذا المكان.",
+  "description": "بلاطة الجدار خلف إكسسوار الكوب مكسورة. لا يظهر الكسر في أي صورة لهذا الحمام، وصور الكسر المتوفرة تخص الحمام العام (ملاحظة 33).",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1315,19 +1111,20 @@
   "needs_photo": true,
   "defect": "Defect_Crack_CupHolder_MasterBath",
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
   "after_photos": [],
   "drawn_from_description": true,
-  "render": "r_N51.jpg"
+  "render": "r_N51.jpg",
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N52",
   "room": "master_bath",
   "element": "البلاط عند الدش",
   "title": "كسر في البلاط عند تركيب فاصل الزجاج",
-  "description": "البلاط مكسور عند نهاية قاعدة زجاج الدش.",
+  "description": "كسر في البلاط عند تركيب فاصل زجاج الدش.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1337,23 +1134,24 @@
    0.02
   ],
   "photos": [
-   "a_IMG_3853.jpg",
-   "a_IMG_3852.jpg"
+   "f2_IMG_3853.jpg",
+   "f2_IMG_3852.jpg"
   ],
-  "photo_best": "a_IMG_3853.jpg",
+  "photo_best": "f2_IMG_3853.jpg",
   "defect": "Defect_Break_ShowerGlass_MasterBath",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N53",
   "room": "master_bath",
   "element": "البلاط عند الشطاف",
   "title": "بلاط مكسور عند الشطاف",
-  "description": "ثقوب وكسر في البلاط عند حامل الشطاف، وطرف الرف فوقه غير مشطب.",
+  "description": "البلاط مكسور عند الشطاف. الصورة تُظهر ثقوبًا وكسرًا عند حامله.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1363,23 +1161,24 @@
    0.75
   ],
   "photos": [
-   "a_IMG_3793.jpg",
-   "a_IMG_3850.jpg"
+   "f2_IMG_3793.jpg",
+   "f2_IMG_3850.jpg"
   ],
-  "photo_best": "a_IMG_3793.jpg",
+  "photo_best": "f2_IMG_3793.jpg",
   "defect": "Defect_Holes_Shattaf_MasterBath",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7"
  },
  {
   "id": "N54",
   "room": "master_bath",
   "element": "النافذة",
-  "title": "لا يوجد مقبض للفتح والقفل",
-  "description": "نافذة الدش بلا مقبض للفتح والقفل.",
+  "title": "نافذة الحمام بلا مقبض للفتح والقفل",
+  "description": "نافذة الحمام بلا مقبض للفتح والقفل.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1389,22 +1188,23 @@
    1.66
   ],
   "photos": [
-   "a_IMG_3795.jpg",
-   "a_IMG_3848.jpg"
+   "f2_IMG_3795.jpg",
+   "f2_IMG_3848.jpg"
   ],
-  "photo_best": "a_IMG_3795.jpg",
+  "photo_best": "f2_IMG_3795.jpg",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 5 صف 3، وصفحتا 4 و7"
  },
  {
   "id": "N55",
   "room": "master_bath",
   "element": "إطار النافذة",
-  "title": "طعجة وخدوش في إطار نافذة الدش",
-  "description": "طعجة في زاوية الإطار، وخدوش وبقايا ترويبة على الألمنيوم.",
+  "title": "طعجة في إطار النافذة",
+  "description": "جميع النوافذ فيها طعجات من الزوايا. هنا طعجة في زاوية إطار نافذة الدش.",
   "severity": "متوسطة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1414,48 +1214,21 @@
    2.13
   ],
   "photos": [
-   "a_IMG_3847.jpg",
-   "a_IMG_3848.jpg",
-   "a_IMG_3794.jpg",
-   "a_IMG_3791.jpg",
-   "a_IMG_3849.jpg",
-   "a_IMG_3792.jpg"
+   "f2_IMG_3847.jpg",
+   "f2_IMG_3848.jpg",
+   "f2_IMG_3794.jpg",
+   "f2_IMG_3791.jpg",
+   "f2_IMG_3849.jpg",
+   "f2_IMG_3792.jpg"
   ],
-  "photo_best": "a_IMG_3847.jpg",
+  "photo_best": "f2_IMG_3847.jpg",
   "defect": "Defect_Dent_Window_MasterBath",
   "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
- },
- {
-  "id": "N56",
-  "room": "master_bath",
-  "element": "صفاية الدش",
-  "title": "قص البلاط حول الصفاية غير نظيف",
-  "description": "قص زائد حول صفاية الدش، وبقع عند حافة الزجاج السفلية.",
-  "severity": "متوسطة",
-  "status": "مفتوحة",
-  "source": "أصالة",
-  "position": [
-   -10.13,
-   -1.1,
-   0.02
-  ],
-  "photos": [
-   "m_IMG_5476.jpg",
-   "a_IMG_3854.jpg",
-   "a_IMG_3853.jpg",
-   "a_IMG_3852.jpg"
-  ],
-  "photo_best": "m_IMG_5476.jpg",
-  "defect": "Defect_DrainCut_MasterBath",
-  "date": "2026-12-21",
-  "updated": "2026-12-29T00:00:00.000Z",
-  "assignee": "",
-  "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N57",
@@ -1497,10 +1270,11 @@
   "needs_photo": true,
   "position_approx": true,
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
  },
  {
   "id": "N59",
@@ -1517,9 +1291,9 @@
    2.77
   ],
   "photos": [
-   "a_2DB955C6-A0C7-48E1-BBB6-F901DC2F59AD.jpg"
+   "f2_2DB955C6-A0C7-48E1-BBB6-F901DC2F59AD.jpg"
   ],
-  "photo_best": "a_2DB955C6-A0C7-48E1-BBB6-F901DC2F59AD.jpg",
+  "photo_best": "f2_2DB955C6-A0C7-48E1-BBB6-F901DC2F59AD.jpg",
   "date": "2026-12-21",
   "updated": "2026-12-29T00:00:00.000Z",
   "assignee": "",
@@ -1531,7 +1305,7 @@
   "room": "general",
   "element": "الجدران خلف الأبواب",
   "title": "خدوش خلف الأبواب في كل الغرف",
-  "description": "خدوش في دهان الجدران خلف أبواب كل الغرف.",
+  "description": "خدوش في الجدران خلف الأبواب.",
   "severity": "منخفضة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1544,19 +1318,20 @@
   "needs_photo": true,
   "defect": "Defect_Scuffs_BehindDoors",
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
   "after_photos": [],
   "drawn_from_description": true,
-  "render": "r_N60.jpg"
+  "render": "r_N60.jpg",
+  "form_ref": "صفحة 2 صف 4، ونص عام"
  },
  {
   "id": "N61",
   "room": "general",
   "element": "النظافة",
   "title": "المكان غير نظيف",
-  "description": "الشقة تحتاج تنظيفًا كاملًا بعد الإصلاحات.",
+  "description": "المكان غير نظيف.",
   "severity": "منخفضة",
   "status": "مفتوحة",
   "source": "أصالة",
@@ -1568,9 +1343,61 @@
   "photos": [],
   "position_approx": true,
   "date": "2026-12-28",
-  "updated": "2026-12-29T00:00:00.000Z",
+  "updated": "2026-12-29T15:30:00.000Z",
   "assignee": "",
   "due": "",
-  "after_photos": []
+  "after_photos": [],
+  "form_ref": "صفحة 7، نص عام"
+ },
+ {
+  "id": "N63",
+  "room": "guest_wc",
+  "element": "بلاط الجدار",
+  "title": "بلاطة الجدار خلف إكسسوار الكوب مكسورة",
+  "description": "بلاطة الجدار خلف إكسسوار الكوب مكسورة. الصورة المتوفرة لا تُظهر الكسر لأن الحامل يغطي مكانه، فتلزم صورة قريبة.",
+  "severity": "متوسطة",
+  "status": "مفتوحة",
+  "source": "أصالة",
+  "position": [
+   0.83,
+   2.464,
+   0.92
+  ],
+  "photos": [
+   "f2_601F33B9-3791-4242-9A00-D8E6B8CC991C.jpg"
+  ],
+  "date": "2026-12-29",
+  "updated": "2026-12-29T15:30:00.000Z",
+  "assignee": "",
+  "due": "",
+  "after_photos": [],
+  "form_ref": "صفحة 2، دورة مياه الضيوف، صف 7",
+  "photo_best": "f2_601F33B9-3791-4242-9A00-D8E6B8CC991C.jpg",
+  "needs_photo": true
+ },
+ {
+  "id": "N64",
+  "room": "bath",
+  "element": "النافذة",
+  "title": "لا يوجد مطاط أسود (ربل) في النافذة",
+  "description": "إحدى نوافذ الحمامات بلا ربل (مطاط أسود). نافذة الحمام الرئيسي مطاطها ظاهر في الصور، ولا توجد صورة كاملة لنافذتي الحمام العام ودورة الضيوف، فالعلامة على الحمام العام ترجيحًا.",
+  "severity": "متوسطة",
+  "status": "مفتوحة",
+  "source": "أصالة",
+  "position": [
+   -8.833,
+   -0.3,
+   1.87
+  ],
+  "photos": [],
+  "date": "2026-12-29",
+  "updated": "2026-12-29T15:30:00.000Z",
+  "assignee": "",
+  "due": "",
+  "after_photos": [],
+  "position_approx": true,
+  "form_ref": "صفحة 7، نص عام",
+  "needs_photo": true,
+  "needs_review": true
  }
 ]

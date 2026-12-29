@@ -1,5 +1,10 @@
 // أدوات مشتركة وثوابت
 export const $=id=>document.getElementById(id);
+/** كمبيوتر أو تابلت عريض. الجوال بالعرض ارتفاعه قصير فيبقى بتصميم الجوال */
+export const wide=matchMedia('(min-width:900px) and (min-height:500px)');
+/** جوال بالعرض: اللوحة بجانب المخطط بدل أسفله */
+export const land=matchMedia('(max-height:499px) and (orientation:landscape)');
+const K_OWN='marsia-owner';export const isOwner=()=>localStorage.getItem(K_OWN)==='1',markOwner=()=>localStorage.setItem(K_OWN,'1');
 export const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null)continue;n in e&&n!=='list'&&n!=='style'?e[n]=v:e.setAttribute(n,v)}e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
 export const ST=[
   {v:'مفتوحة',c:'open'},
@@ -25,3 +30,10 @@ export function dialog(title,body,buttons,{wide}={}){return new Promise(res=>{
     el('div',{className:'row'},...buttons.map(b=>el('button',{type:b.submit?'submit':'button',className:'btn '+(b.c||''),textContent:b.t,onclick:e=>{e.preventDefault();done(b.v)}}))));
   d.append(f);d.addEventListener('cancel',e=>{e.preventDefault();done(null)});document.body.append(d);d.showModal();
   f.addEventListener('submit',e=>{e.preventDefault();const b=buttons.find(b=>b.submit);if(b)done(b.v)})})}
+// ---------- الصور: تصغير في المتصفح. الرسم على canvas يسقط EXIF والموقع ----------
+/** بعض المتصفحات (WebKit) تكتب كتلة EXIF فيها الأبعاد. نحذف كل كتل البيانات الوصفية من JPEG فلا يبقى إلا الصورة. */
+async function bare(b){const u=new Uint8Array(await b.arrayBuffer()),out=[u.subarray(0,2)];let p=2;while(p+4<=u.length&&u[p]===255){const m=u[p+1];if(m===0xDA)break;const n=2+(u[p+2]<<8|u[p+3]);if(!((m>=0xE1&&m<=0xEF&&m!==0xE2&&m!==0xEE)||m===0xFE))out.push(u.subarray(p,p+n));p+=n}out.push(u.subarray(p));return new Blob(out,{type:'image/jpeg'})}
+export async function shrink(file,big=1600){if(!/^image\/(?!svg)/.test(file.type)&&!/\.(heic|heif)$/i.test(file.name))throw Error('هذا الملف ليس صورة.');let bm;
+  try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch{const u=URL.createObjectURL(file),im=new Image();im.src=u;try{await im.decode()}catch{URL.revokeObjectURL(u);throw Error('المتصفح لا يقدر يفتح هذه الصورة. احفظها بصيغة JPEG ثم أعد رفعها.')}bm=im;setTimeout(()=>URL.revokeObjectURL(u),2000)}
+  const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight,mk=(m,q)=>new Promise((ok,no)=>{const k=Math.min(1,m/Math.max(w,h)),c=el('canvas',{width:Math.max(1,Math.round(w*k)),height:Math.max(1,Math.round(h*k))}),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(bm,0,0,c.width,c.height);c.toBlob(b=>b?ok(bare(b)):no(Error('تعذّر تجهيز الصورة.')),'image/jpeg',q)});
+  const r=[await mk(big,.82),await mk(400,.74)];bm.close?.();return r}

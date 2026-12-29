@@ -1,9 +1,10 @@
-// وضع الشمس: موقع الشمس في الرياض، وظلالها في النموذج. يُحمّل عند أول ضغطة على زر "الشمس" فقط.
+// وضع الشمس: يعمل في وضع التعديل فقط، وبياناته من الملف المشفر (ours.js). يُحمّل عند أول تشغيل.
 // الحساب (sunpos و vec و lit) منقول من scripts/sun_study.py. النتيجة تقدير حسب المخطط والعمارات المجاورة.
 import * as T from '../lib/three.module.min.js';
 import {$,el} from './util.js';
 import {V,core,redraw,settle} from './scene.js';
 import {fitInset,roomName} from './ui.js';
+import {sunModel} from './ours.js';
 const rad=Math.PI/180,mod=(a,b)=>((a%b)+b)%b;
 let D,on=false,built=null,play=0,tick=0,saved=null;
 export const X={date:null,min:0,now:true,az:0,el:0,rise:0,set:0,rooms:[],ms:0,n:0};
@@ -31,16 +32,15 @@ let grid;function sunny(s){if(s[1]<=.01||s[2]<=0)return[];if(!grid){grid={};for(
   return Object.keys(grid).filter(k=>grid[k].some(p=>lit(p,s)))}
 
 // ---------- المشهد ----------
-const CAST=/^(Wall|Window|WindowHandle|Door|DoorFrame|Toilet|Basin|Vanity|Counter)_/;
 /** كتل تُلقي ظلًا ولا تُرى: العمارات، وباقي عمارتنا حول الشقة وفوقها، وكاسرات النوافذ */
 function boxes(){const o=D.blocks.map(b=>b.slice()),Z=3.02,R=D.reveal;for(const b of D.own)o.push([b[0],b[1],Z,b[3],b[4],b[5]]);
-  o.push([-13.8,-10.44,-6.5,20.2,-1.85,Z],[3.2,-1.85,-6.5,20.2,8.06,Z],[-11.69,7.7,-.3,-11.49,8.06,Z]);
+  o.push(...D.extra.map(b=>b.slice()));
   for(const w of D.windows)o.push([w.x0-.12,w.y,-.1,w.x0,w.y+R,D.top+.15],[w.x1,w.y,-.1,w.x1+.12,w.y+R,D.top+.15],[w.x0-.12,w.y,D.top,w.x1+.12,w.y+R,D.top+.15]);return o}
-function build(){const{model}=core(),g=new T.Group(),m=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide,shadowSide:T.DoubleSide}),bs=boxes();
+function build(){const g=new T.Group(),m=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide,shadowSide:T.DoubleSide}),bs=boxes();
   for(const b of bs){const q=new T.Mesh(new T.BoxGeometry(b[3]-b[0],b[5]-b[2],b[4]-b[1]),m);q.position.set((b[0]+b[3])/2,(b[2]+b[5])/2,-(b[1]+b[4])/2);q.castShadow=true;q.updateMatrixWorld();g.add(q)}
-  const sun=new T.DirectionalLight('#fff',0);sun.castShadow=true;const z=matchMedia('(max-width:899px),(pointer:coarse)').matches?1024:2048;sun.shadow.mapSize.set(z,z);sun.shadow.normalBias=.012;
-  const cast=[],recv=[];model.traverse(o=>{if(!o.isMesh||!o.material.isMeshStandardMaterial)return;let t=o;while(t.parent!==model&&t.parent)t=t.parent;const frost=/^GlassFrost/.test(o.material.name);
-    if(!/^View/.test(t.name)&&(frost||CAST.test(t.name)&&!o.material.transparent))cast.push(o);recv.push(o)});
+  const sun=new T.DirectionalLight('#fff',0);sun.castShadow=true;const z=2048;sun.shadow.mapSize.set(z,z);sun.shadow.normalBias=.012;
+  // النموذج مدموج حسب الخامة: الفئة _c تلقي ظلًا (الجدران والأبواب والنوافذ والأدوات الصحية)، ومعها الزجاج المعتم
+  const cast=[],recv=[];for(const o of core().meshes){if(!o.userData.base||/^E/.test(o.name))continue;const frost=/^G_GlassFrost/.test(o.name);if(frost||/_c$/.test(o.name)&&!o.material.transparent)cast.push(o);if(!/^G/.test(o.name))recv.push(o)}
   return{g,sun,cast,recv,bs}}
 function lamp(){const{R,lights}=core(),b=built,E=X.el,s=vec(X.az,Math.max(E,.01)),S=new T.Vector3(s[0],s[2],-s[1]),k=Math.max(0,Math.min(1,E/12)),day=Math.max(0,Math.min(1,(E+6)/14)),[h,d1,d2]=lights;
   d1.intensity=d2.intensity=0;h.intensity=.75+1.25*day;h.color.set('#aebfe0').lerp(new T.Color('#ffffff'),day);h.groundColor.set('#8f94a3').lerp(new T.Color('#dcd6cd'),day);
@@ -51,7 +51,7 @@ function lamp(){const{R,lights}=core(),b=built,E=X.el,s=vec(X.az,Math.max(E,.01)
   const a=ext([-13.95,-1.95,-.1,3.3,8.1,3.1]);let far=a[5];for(const q of b.bs){const e=ext(q);if(e[3]>a[0]&&e[0]<a[3]&&e[4]>a[1]&&e[1]<a[4])far=Math.max(far,e[5])}
   b.sun.position.copy(c).addScaledVector(S,far+1);Object.assign(cam,{left:a[0]-.1,right:a[3]+.1,bottom:a[1]-.1,top:a[4]+.1,near:.5,far:far+1.5-a[2]});cam.updateProjectionMatrix();b.sun.shadow.bias=-.008/(cam.far-cam.near);
   b.sun.updateMatrixWorld();b.sun.target.updateMatrixWorld();R.shadowMap.needsUpdate=true;redraw()}
-function scene3(v){const{R,scene,lights}=core();built||=build();const b=built;
+function scene3(v){core().lit(v);const{R,scene,lights}=core();built||=build();const b=built;
   if(v){saved={l:lights.map(l=>[l.intensity,l.color.clone(),l.groundColor?.clone()])};R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;scene.add(b.g,b.sun,b.sun.target)}
   else{lights.forEach((l,i)=>{const[a,c,g]=saved.l[i];l.intensity=a;l.color.copy(c);if(g)l.groundColor.copy(g)});V.outside(1);R.shadowMap.enabled=false;scene.remove(b.g,b.sun,b.sun.target);b.sun.shadow.dispose();b.sun.shadow.map=null}
   for(const o of b.cast)o.castShadow=v;for(const o of b.recv){o.receiveShadow=v;o.material.needsUpdate=true}redraw()}
@@ -79,8 +79,12 @@ function start(){if(X.min>=X.set-2||X.min<X.rise)set(X.date,Math.ceil(X.rise));l
 /** البوصلة: الشمال والشمس بالنسبة لاتجاه الكاميرا */
 function compass(cam){const e=cam.matrixWorld.elements,r=[e[0],e[2]],b=[e[8],e[10]],u=[e[4],e[6]],f=Math.hypot(...b)>.02?[-b[0],-b[1]]:u,ang=az=>{const a=(az-D.north)*rad,x=Math.sin(a),z=-Math.cos(a);return Math.atan2(x*r[0]+z*r[1],(x*f[0]+z*f[1])/Math.hypot(...f))/rad};
   X.north=ang(0);const c=$('compass');c.querySelector('.n').setAttribute('transform',`rotate(${X.north} 40 40)`);c.querySelector('text').setAttribute('transform',`rotate(${-X.north} 40 13)`);const s=c.querySelector('.s');s.setAttribute('transform',`rotate(${ang(X.az)} 40 40)`);s.style.opacity=X.el>HOR?1:0}
-export async function toggle(v=!on){if(v===on)return;if(v){D||=await fetch('data/sun.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('sun.json');return r.json()});if(on)return}
-  on=v;stop();clearInterval(tick);if(v&&!ui)panel();$('sunp').hidden=!v;$('compass').toggleAttribute('hidden',!v);document.body.classList.toggle('sunon',v);$('bSun').setAttribute('aria-pressed',String(v));V.onFrame=v?compass:null;scene3(v);
-  if(v){goNow();tick=setInterval(()=>{if(X.now&&!document.hidden)goNow()},30000)}fitInset();settle();if(!v)$('bSun').focus({preventScroll:true})}
+export async function toggle(v=!on){if(v===on)return;if(v){D||=await sunModel();if(on)return;if(!core()){const e=Error('3D');e.no3d=true;throw e}}
+  on=v;stop();clearInterval(tick);if(v&&!ui)panel();$('sunp').hidden=!v;$('compass').toggleAttribute('hidden',!v);document.body.classList.toggle('sunon',v);$('bSun')?.setAttribute('aria-pressed',String(v));V.onFrame=v?compass:null;if(core())scene3(v);
+  if(v){goNow();tick=setInterval(()=>{if(X.now&&!document.hidden)goNow()},30000)}fitInset();settle();if(!v)$('bSun')?.focus({preventScroll:true})}
+/** فُقد سياق WebGL: نغلق اللوحة، والمشهد يُبنى من جديد عند التشغيل التالي */
+export function drop(){built=null;if(!on)return;on=false;stop();clearInterval(tick);$('sunp').hidden=true;$('compass').toggleAttribute('hidden',true);document.body.classList.remove('sunon');$('bSun')?.setAttribute('aria-pressed','false');V.onFrame=null;fitInset()}
+/** عند الخروج من وضع التعديل لا يبقى شيء من البيانات */
+export function forget(){toggle(false);D=built=grid=ui=null;$('sunp').replaceChildren()}
 /** للاختبار */
 export const T_={X,set,data:()=>D,on:()=>on,built:()=>built,riseSet};
