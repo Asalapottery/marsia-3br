@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ملاحظات الشقة">
+<title>ملاحظات الشقة – مرسية 3BR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="lib/three.module.min.js">
+</head>
+<body data-mode="plan">
+<header id="top">
+  <h1 id="brand">شقة مرسية</h1>
+  <div id="stats" role="group" aria-label="ملخص الملاحظات"></div>
+  <div id="acts"><button id="bList" class="btn sm" type="button">القائمة</button><button id="bMenu" class="btn sm" type="button" aria-haspopup="menu" aria-expanded="false">المزيد</button></div>
+  <div id="prog"><div id="bar" role="progressbar" aria-label="تقدم الإصلاح" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="pct"></span></div>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="c" aria-label="نموذج الشقة ثلاثي الأبعاد"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="marks"></div>
+    <nav id="rooms" aria-label="الانتقال إلى غرفة"></nav>
+    <div id="editbar" hidden></div>
+    <p id="hint" role="status"></p>
+    <div id="stick" aria-hidden="true"><i></i></div>
+    <button id="bHome" type="button" aria-label="إعادة ضبط العرض"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <aside id="side" aria-label="الملاحظات"><button id="grip" type="button" aria-label="تكبير اللوحة أو تصغيرها"></button><div id="panel" tabindex="-1"></div></aside>
+</main>
+<nav id="modes" aria-label="طريقة العرض">
+  <button type="button" data-m="plan">مخطط</button><button type="button" data-m="orbit">ثلاثي الأبعاد</button><button type="button" data-m="walk">تجوّل</button>
+</nav>
+<div id="menu" role="menu" hidden></div>
+<div id="box" role="dialog" aria-modal="true" aria-label="تكبير الصورة" hidden><img alt=""><button type="button" id="bxClose" aria-label="إغلاق">✕</button><button type="button" id="bxPrev" aria-label="الصورة السابقة">›</button><button type="button" id="bxNext" aria-label="الصورة التالية">‹</button><p id="bxN"></p></div>
+<section id="report" hidden></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="load"><div><img src="icons/icon-192.png" alt="" width="72" height="72"><p>جاري تحميل الشقة</p><progress id="pr" max="100" value="0"></progress><output id="prN">0%</output></div></div>
+<noscript>يحتاج هذا العرض إلى تشغيل JavaScript في المتصفح.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

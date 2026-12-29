@@ -1,0 +1,13 @@
+# لا يُرفع أبدًا
+*.blend
+*.blend1
+*.dng
+*.DNG
+*.heic
+*.HEIC
+photos_work/
+*كلمة_مرور*
+*.token
+.env*
+marsia-issues-*.json
+.DS_Store
