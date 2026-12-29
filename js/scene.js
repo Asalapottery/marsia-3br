@@ -3,7 +3,7 @@
 import {$,el,stOf,sevN,ST,retry} from './util.js';
 import * as Sp from './sprites.js';
 /** gl: idle لم يبدأ، loading، ready، off لا يعمل على هذا الجهاز */
-export const V={mode:'plan',gl:'idle',frames:0,L:null,sel:null,list:()=>[],edit:false,onPick(){},onTap(){},onMoved(){},onMode(){},onEdit(){},on3d(){},onLost(){},outside(){},inset:0};
+export const V={mode:'plan',gl:'idle',frames:0,L:null,sel:null,list:()=>[],edit:false,onPick(){},onTap(){},onMoved(){},onMode(){},onEdit(){},on3d(){},onLost(){},outside(){},inset:0,aim:null}; // aim: وضع التصويب من edit.js، {tap, drawn, skip}
 const stage=$('stage'),canvas=$('c'),calm=matchMedia('(prefers-reduced-motion: reduce)'),ctx=canvas.getContext('2d');
 export const small=matchMedia('(pointer:coarse),(max-width:899px)').matches;
 let G=null,want=null,W=1,H=1,ox=0,oy=0,dirty=true,anim=null,all,img=null;
@@ -77,6 +77,17 @@ export function flyTo(i,instant=false){if(!G){focus(i);if(V.gl!=='off'){want=()=
   const s=stand(i),was=V.mode,a=G.snap(was);place(s.q,s.a);const b=G.snap('walk'),d=a.p.distanceTo(b.p);if(instant||d<.05&&was==='walk'){setMode('walk');return}
   const near=was==='walk'&&sees([a.p.x,-a.p.z],{position:[b.p.x,-b.p.z,1.6]}),lift=was==='walk'&&!near?3.2:0;V.mode='fly';$('labels').hidden=true;G.show(near);
   run(near?900:1700,t=>{const e=ease(t);G.tween(a,b,e,Math.sin(Math.PI*e)*lift);redraw()},()=>setMode('walk'))}
+// ---------- التصويب: النقطة الثابتة وسط المساحة الظاهرة ----------
+export const center=()=>[W/2+ox,CY()+oy];
+/** لمسة أثناء التصويب: تنقل المكان الملموس تحت المؤشر، مع خطوة تقريب. تكفي يد واحدة */
+export function aimAt(X,Y){const h=hit(X,Y);if(!h)return;const p=h.pos;
+  if(V.mode==='plan'){const q=s2w(X-ox,Y-oy);glide(P,{x:q[0],y:q[1],s:Math.max(P.s,P.s<60?95:P.s<140?170:P.s)},320)}
+  else if(V.mode==='orbit')glide(O,{x:p[0],y:p[1],z:p[2],r:Math.min(O.r,Math.max(2.4,O.r*.55))},420);
+  else{const a=aim([w.x,w.y],...p);a[0]=w.yaw+Math.atan2(Math.sin(a[0]-w.yaw),Math.cos(a[0]-w.yaw));glide(w,{yaw:a[0],pitch:Math.max(-1.45,Math.min(1.45,a[1]))},320)}}
+export function zoom(k){if(V.mode==='plan')glide(P,{s:Math.max(14,Math.min(300,P.s*k))},220);else if(V.mode==='orbit')glide(O,{r:Math.max(2,Math.min(45,O.r/k))},220)}
+export const middle=k=>{const q=[...V.L.rooms[k].rects].sort((a,b)=>(b[2]-b[0])*(b[3]-b[1])-(a[2]-a[0])*(a[3]-a[1]))[0];return[(q[0]+q[2])/2,(q[1]+q[3])/2,.03].map(v=>Math.round(v*1000)/1000)};
+/** هل النقطة داخل الغرفة أو على جدرانها؟ */
+export const inRoom=(k,p)=>k==='general'||V.L.rooms[k].rects.some(r=>p[0]>=r[0]-.3&&p[0]<=r[2]+.3&&p[1]>=r[1]-.3&&p[1]<=r[3]+.3);
 /** يضع الملاحظة وسط الشاشة في الوضع الحالي */
 export function focus(i){const p=i.position;if(V.mode==='plan')glide(P,{x:p[0],y:p[1],s:Math.max(P.s,110)},450);else if(V.mode==='orbit')glide(O,{x:p[0],y:p[1],z:p[2],r:Math.min(O.r,7)},600);else flyTo(i)}
 export function room(k){const q=V.L.rooms[k].rects,b=[Math.min(...q.map(t=>t[0]))-.3,Math.min(...q.map(t=>t[1]))-.3,Math.max(...q.map(t=>t[2]))+.3,Math.max(...q.map(t=>t[3]))+.3];
@@ -92,12 +103,12 @@ export function home(){if(V.mode==='plan')fit();else if(V.mode==='orbit')orbitFi
 // ---------- العلامات: تُحسب هنا، وتُرسم كلها برسمة واحدة ----------
 const lab={},SZ=[36,30,25];let shown=[];
 function layout(cam){const pts=[],m=V.mode==='fly'?'walk':V.mode;
-  for(const i of V.list()){const chosen=i===V.sel;let X,Y,o=1,k=1;
+  for(const i of V.list()){if(i===V.aim?.skip)continue;const chosen=i===V.sel;let X,Y,o=1,k=1;
     if(m==='plan')[X,Y]=w2s(i.position[0],i.position[1]);
     else{const q=G.project(i.position,cam);if(!q)continue;[X,Y]=q;const c=cam.position;
       if(m==='walk'){const me=[c.x,-c.z],d=Math.hypot(i.position[0]-me[0],i.position[1]-me[1]);if(!sees(me,i))continue;o=Math.max(0,Math.min(1,(6.2-d)/1.6));if(chosen)o=1;if(o<.05)continue;k=Math.max(.72,Math.min(1.15,1.25-d*.11))}
       else if(!chosen&&veiled(c,i))o=.38}
-    if(X<-20||Y<-20||X>W+20||Y>H-V.inset+20)continue;pts.push({X,Y,o,k,is:[i]})}
+    if(X<-20||Y<-20||X>W+20||Y>H-V.inset+20)continue;pts.push({X,Y,o:V.aim?o*.4:o,k,is:[i]})}
   const g=[];
   if(m!=='walk'&&(m==='orbit'?O.r>6:P.s<175)){const near=m==='orbit'?30:32;for(const p of pts){const h=p.is[0]!==V.sel&&g.find(q=>!q.is.includes(V.sel)&&Math.hypot(q.X-p.X,q.Y-p.Y)<(q.is[0].room===p.is[0].room?near:25));if(h){const n=h.is.length;h.X=(h.X*n+p.X)/(n+1);h.Y=(h.Y*n+p.Y)/(n+1);h.o=Math.max(h.o,p.o);h.is.push(p.is[0])}else g.push(p)}}
   else for(const p of pts.sort((a,b)=>b.Y-a.Y)){for(let n=0;n<8&&g.some(q=>Math.hypot(q.X-p.X,q.Y-p.Y)<34);n++)p.Y-=30;g.push(p)}
@@ -122,7 +133,9 @@ function press(b){
 
 // ---------- الضغط على سطح ----------
 const NAMES={Wall:'الجدار',Floor:'الأرضية',Ceiling:'السقف',Door:'الباب',DoorFrame:'إطار الباب',Window:'النافذة',WindowHandle:'مقبض النافذة',Skirting:'النعلة',Toilet:'المرحاض',Basin:'المغسلة',Vanity:'خزانة المغسلة',Counter:'رخام المغسلة',Drain:'الصفاية',ShowerDrain:'صفاية الدش',Shower:'الدش',ShowerGlass:'زجاج الدش',Shattaf:'الشطاف',Ledge:'الرف الرخامي',Mirror:'المرآة',Socket:'الفيش',Outlet:'الفيش',FCU:'مفتاح التكييف',DATA:'منفذ الشبكة',TV:'منفذ التلفزيون',Blank:'غطاء كهرباء',Switch:'مفتاح الإنارة',Lights:'الإنارة',Bulb:'اللمبة',SmokeDetector:'كاشف الدخان',ExhaustFan:'الشفاط',ACPoint:'نقطة التكييف',ElectricalPanel:'لوحة الكهرباء',MetalPlate:'غطاء معدني',Threshold:'العتبة',Sprinkler:'رشاش الحريق',SprinklerPipe:'ماسورة الرشاش',SinkPoints:'نقاط المجلى',DishwasherPoints:'نقاط غسالة الصحون',WasherPoints:'نقاط الغسالة',Paper:'حامل المناديل',Soap:'حامل الصابون',Cup:'حامل الكأس',Trim:'حافة البلاط',Untiled:'أرضية بلا بلاط',Tile:'بلاطة',Label:'الملصق',Logo:'الملصق',Brand:'الملصق'};
-export function hit(X,Y){X-=ox;Y-=oy;let h;if(G)h=G.hit(X,Y);else{const[x,y]=s2w(X,Y),k=roomAt(x,y);h=k&&{p:[x,y,.03],name:'Floor_'+k}}if(!h)return null;
+export function hit(X,Y){X-=ox;Y-=oy;let h;if(G)h=G.hit(X,Y);else{const[x,y]=s2w(X,Y),k=roomAt(x,y);h=k&&{p:[x,y,.03],name:(V.L.rooms[k].rects.some(r=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])?'Floor_':'Wall_')+k}}if(!h)return null;
+  // من الأعلى نرى قمة الجدار: العلامة توضع على وجهه من جهة أقرب غرفة، بارتفاع متوسط
+  if(V.mode==='plan'&&/^(Wall|Door|DoorFrame|Window)(_|$)/.test(h.name)){if(/^Wall/.test(h.name)){let b=1e9,q;for(const r of all){const x=Math.max(r[0]+.02,Math.min(h.p[0],r[2]-.02)),y=Math.max(r[1]+.02,Math.min(h.p[1],r[3]-.02)),d=Math.hypot(x-h.p[0],y-h.p[1]);if(d<b){b=d;q=[x,y]}}if(b<.6)h.p=[...q,1.3]}else h.p=[h.p[0],h.p[1],1.2]}
   const p=h.p.map(v=>Math.round(v*1000)/1000),nm=h.name,t=/^(Floor|Tile)/.test(nm)&&V.L.tiles.find(t=>p[0]>=t.rect[0]&&p[0]<=t.rect[2]&&p[1]>=t.rect[1]&&p[1]<=t.rect[3]);
   return{pos:p,name:nm,room:roomAt(p[0],p[1])||'general',element:t?`بلاطة ${t.id}`:NAMES[nm.split('_')[0]]||''}}
 
@@ -131,7 +144,7 @@ const pt=new Map();let stick=null,moved=0,pinch=0,mid=null,drag=null;const joy=[
 const stC=()=>{const r=$('stick').getBoundingClientRect();return r.width?[r.x+r.width/2,r.y+r.height/2]:null};
 canvas.addEventListener('pointerdown',e=>{if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();try{canvas.setPointerCapture(e.pointerId)}catch{}if(anim&&V.mode!=='fly')anim=null;
   const c=V.mode==='walk'&&e.pointerType!=='mouse'&&stC();if(c&&!stick&&Math.hypot(e.clientX-c[0],e.clientY-c[1])<96){stick={id:e.pointerId,c};moved=99;joyMove(e);return}
-  const b=V.edit&&!pt.size&&!e.button&&V.sel&&markAt(e.clientX,e.clientY);if(b&&b.is.length===1&&b.is[0]===V.sel){drag={id:e.pointerId,i:V.sel,x:e.clientX,y:e.clientY,on:false};moved=0;return}
+  const b=V.edit&&!V.aim&&e.pointerType==='mouse'&&!pt.size&&!e.button&&V.sel&&markAt(e.clientX,e.clientY);if(b&&b.is.length===1&&b.is[0]===V.sel){drag={id:e.pointerId,i:V.sel,x:e.clientX,y:e.clientY,on:false};moved=0;return}
   pt.set(e.pointerId,[e.clientX,e.clientY,e.button===2||e.shiftKey]);if(pt.size===1)moved=0;pinch=0;mid=null});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 function joyMove(e){let x=(e.clientX-stick.c[0])/42,y=(e.clientY-stick.c[1])/42;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}joy[0]=x;joy[1]=-y;$('stick').firstElementChild.style.transform=`translate(${x*32}px,${y*32}px)`;redraw()}
@@ -148,7 +161,7 @@ function up(e){if(stick?.id===e.pointerId){stick=null;joy[0]=joy[1]=0;$('stick')
   if(!pt.delete(e.pointerId))return;pinch=0;mid=null}
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 // click وليس pointerup: وإلا تصل النقرة المتأخرة للوحة التي فُتحت تحت الإصبع
-canvas.addEventListener('click',e=>{if(moved>=8||V.mode==='fly')return;const b=markAt(e.clientX,e.clientY);b?press(b):V.onTap(e.clientX,e.clientY)});
+canvas.addEventListener('click',e=>{if(moved>=8||V.mode==='fly')return;if(V.aim)return V.aim.tap(e.clientX,e.clientY);const b=markAt(e.clientX,e.clientY);b?press(b):V.onTap(e.clientX,e.clientY)});
 canvas.addEventListener('wheel',e=>{e.preventDefault();const k=Math.exp(-e.deltaY*.0016);if(V.mode==='plan')zoomAt(e.clientX-ox,e.clientY-oy,k);else if(V.mode==='orbit')orbZoom(k)},{passive:false});
 // لا تكبير للصفحة نفسها بالقرص أو بضغطتين. القرص داخل النموذج والصور له معالجه الخاص
 for(const t of['gesturestart','gesturechange','gestureend'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
@@ -166,5 +179,5 @@ function frame(t){raf=0;const gap=t-last,dt=Math.min(.05,Math.max(0,gap/1000));l
   if(going()){const x=joy[0]+K('KeyD','ArrowRight')-K('KeyA','ArrowLeft'),y=joy[1]+K('KeyW','ArrowUp')-K('KeyS','ArrowDown'),v=1.9*dt*(K('ShiftLeft')?1.8:1);step((x*Math.cos(w.yaw)-y*Math.sin(w.yaw))*v,(x*Math.sin(w.yaw)+y*Math.cos(w.yaw))*v)}
   // جهاز بطيء أثناء الحركة: نخفض الدقة مرة واحدة
   if(live&&G&&gap<250){slow+=gap;if(++cnt===40){if(slow/cnt>38)G.slower();slow=cnt=0}}
-  if(dirty){dirty=false;V.frames++;const cam=G?.pose(V.mode)||null,g=layout(cam);G?G.draw(cam,g):paint2d(g);if(cam)V.onFrame?.(cam)}
+  if(dirty){dirty=false;V.frames++;const cam=G?.pose(V.mode)||null,g=layout(cam);G?G.draw(cam,g):paint2d(g);if(cam)V.onFrame?.(cam);V.aim?.drawn()}
   if(anim||going())redraw()}

@@ -22,7 +22,8 @@ export const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset
 export const fold=s=>String(s||'').normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
 export const retry=async(f,n=4)=>{for(let k=1;;k++)try{return await f()}catch(e){if(k>=n)throw e;await new Promise(r=>setTimeout(r,400*k*k))}};
 let tt;
-export function toast(t,bad=false,ms=4200){const e=$('toast');e.textContent=t;e.className=bad?'bad on':'on';clearTimeout(tt);tt=setTimeout(()=>e.className='',ms)}
+/** act: زر داخل الرسالة {t, f}، مثل "تراجع" */
+export function toast(t,bad=false,ms=4200,act=null){const e=$('toast'),off=()=>{e.className='';e.querySelector('button')?.remove()};e.replaceChildren(el('span',{textContent:t}),act?el('button',{type:'button',textContent:act.t,onclick:()=>{clearTimeout(tt);off();act.f()}}):'');e.className=(bad?'bad on':'on')+(act?' act':'');clearTimeout(tt);tt=setTimeout(off,ms)}
 /** نافذة حوار: ترجع قيمة الزر، أو null عند الإغلاق */
 export function dialog(title,body,buttons,{wide}={}){return new Promise(res=>{
   const d=el('dialog',{className:'dlg'+(wide?' wide':'')}),done=v=>{d.close();d.remove();res(v)};

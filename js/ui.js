@@ -4,10 +4,11 @@ import {S,src} from './store.js';
 import {SRC} from './names.js';
 import {V,setInset,redraw,flyTo,focus} from './scene.js';
 export const F={q:'',room:'',st:'',sev:'',by:'',open:false};
-export const U={form:null,photos:[]};
+export const U={tools:null,photos:[]}; // tools: أدوات التعديل داخل لوحة الملاحظة (form.js)
 export const roomName=r=>r==='general'?'عام':V.L.rooms[r]?.ar||r;
 const roomOrder=()=>[...Object.keys(V.L.rooms),'general'];
 export const filtered=()=>{const q=fold(F.q).trim();return S.issues.filter(i=>(!F.room||i.room===F.room)&&(!F.st||i.status===F.st)&&(!F.sev||i.severity===F.sev)&&(!F.by||i.source.includes(F.by))&&(!q||fold([num(i),i.title,i.description,i.element,roomName(i.room),i.assignee].join(' ')).includes(q)))};
+export const roomKeys=()=>[...Object.keys(V.L.rooms),'general'];
 const active=()=>[F.q,F.room,F.st,F.sev,F.by].filter(Boolean).length;
 
 // ---------- العدادات ----------
@@ -18,8 +19,8 @@ export function stats(){const n=v=>S.issues.filter(i=>i.status===v).length,fx=S.
 
 // ---------- اللوحة ----------
 let view='';
-function put(kind,...k){view=kind;$('panel').replaceChildren(...k.flat().filter(Boolean));document.body.classList.add('sheet');document.body.classList.remove('peek');$('side').scrollTop=$('panel').scrollTop=0;fitInset()}
-export function fitInset(){$('stage').style.setProperty('--sun',$('sunp').offsetHeight+'px');if(wide.matches||land.matches||!document.body.classList.contains('sheet')){const n=$('sunp');setInset(n.hidden||!n.offsetHeight?0:Math.max(0,$('stage').getBoundingClientRect().bottom-n.getBoundingClientRect().top));return}const s=$('stage').getBoundingClientRect(),p=$('side').getBoundingClientRect();setInset(Math.max(0,Math.min(s.height*.8,s.bottom-p.top)))}
+function put(kind,...k){view=kind;$('panel').className=kind;$('panel').replaceChildren(...k.flat().filter(Boolean));document.body.classList.add('sheet');document.body.classList.remove('peek');$('side').scrollTop=$('panel').scrollTop=0;fitInset()}
+export function fitInset(){if(V.aim){$('stage').style.setProperty('--aim',$('aim').offsetHeight+'px');setInset(Math.max(0,$('stage').getBoundingClientRect().bottom-$('aim').getBoundingClientRect().top));return}$('stage').style.setProperty('--sun',$('sunp').offsetHeight+'px');if(wide.matches||land.matches||!document.body.classList.contains('sheet')){const n=$('sunp');setInset(n.hidden||!n.offsetHeight?0:Math.max(0,$('stage').getBoundingClientRect().bottom-n.getBoundingClientRect().top));return}const s=$('stage').getBoundingClientRect(),p=$('side').getBoundingClientRect();setInset(Math.max(0,Math.min(s.height*.8,s.bottom-p.top)))}
 const ro=new ResizeObserver(()=>V.L&&fitInset());ro.observe($('side'));ro.observe($('sunp'));wide.addEventListener('change',()=>{if(V.L){wide.matches&&!view&&openList();fitInset()}});land.addEventListener('change',()=>V.L&&fitInset());
 // ---------- سحب اللوحة: ثلاثة ارتفاعات (صغير، نصف، كامل)، والسحب لأسفل الصغير يغلقها ----------
 const snap=c=>{document.body.classList.toggle('tall',c==='tall');document.body.classList.toggle('peek',c==='peek')};
@@ -32,7 +33,7 @@ const snap=c=>{document.body.classList.toggle('tall',c==='tall');document.body.c
   // عند الكتابة تأخذ اللوحة الارتفاع الكامل، فلا يغطيها لوح المفاتيح
   side.addEventListener('focusin',e=>{if(!flat()&&matchMedia('(pointer:coarse)').matches&&e.target.matches('input:not([type=file]):not([type=range]),textarea')){snap('tall');fitInset()}})}
 const setHash=h=>{const u=location.pathname+location.search+(h?'#'+h:'');if(location.hash!==(h?'#'+h:''))history.replaceState(null,'',u)};
-export function closePanel(){V.sel=null;setHash('');if(wide.matches)return openList();view='';document.body.classList.remove('sheet','tall','peek');fitInset();redraw()}
+export function closePanel(){V.sel=null;setHash('');if(wide.matches)return openList();view='';$('panel').className='';document.body.classList.remove('sheet','tall','peek');fitInset();redraw()}
 const X=(t='إغلاق')=>el('button',{type:'button',className:'x','aria-label':t,textContent:'✕',onclick:closePanel});
 export const refresh=()=>{stats();chips();redraw();if(view==='list')list()};
 
@@ -59,12 +60,13 @@ function compare(i){if(!i.photos.length||!i.after_photos.length)return null;cons
 export const link=i=>location.origin+location.pathname+'#'+hashOf(i);
 async function share(i){const u=link(i),t=`ملاحظة ${num(i)}: ${i.title} (${roomName(i.room)})`;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:t,text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(u);toast('نُسخ رابط الملاحظة')}catch{const x=el('input',{value:u});document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();toast(ok?'نُسخ رابط الملاحظة':'انسخ الرابط من شريط العنوان',!ok)}}
-export function openIssue(i,move){V.sel=i;setHash(hashOf(i));if(V.edit&&U.form){U.form(i);if(move)focus(i);redraw();return}
+export function openIssue(i,move){V.sel=i;setHash(hashOf(i));
   const row=(a,b)=>b?[el('dt',{textContent:a}),el('dd',{},b)]:[],l=filtered(),n=l.indexOf(i),go=d=>openIssue(l[(n+d+l.length)%l.length],true),g=gallery(i);
   const note=[i.needs_review&&'ملاحظة من الصور لم يؤكدها المالك بعد.',i.position_approx&&'مكان العلامة تقريبي.',i.drawn_from_description&&'العيب مرسوم في النموذج من الوصف، ويحتاج صورة.'].filter(Boolean).join(' ');
   put('issue',el('div',{className:'hd'},el('div',{},wide.matches?el('button',{type:'button',className:'link',textContent:'كل الملاحظات',onclick:closePanel}):null,el('h2',{textContent:i.title})),X()),
     el('div',{className:'tags top'},el('span',{className:'no',textContent:'رقم '+num(i)}),tag(i),el('em',{className:'sv s'+sevN(i),textContent:'أولوية '+i.severity})),
-    el('div',{className:'row'},el('button',{type:'button',className:'btn pri',textContent:'اذهب للموقع',onclick:()=>{if(!wide.matches&&!land.matches)snap('peek');flyTo(i)}}),el('button',{type:'button',className:'btn',textContent:'مشاركة الرابط',onclick:()=>share(i)})),
+    ...(U.tools?U.tools(i):[]),
+    el('div',{className:'row'},el('button',{type:'button',className:'btn'+(U.tools?'':' pri'),textContent:'اذهب للموقع',onclick:()=>{if(!wide.matches&&!land.matches)snap('peek');flyTo(i)}}),el('button',{type:'button',className:'btn',textContent:'مشاركة الرابط',onclick:()=>share(i)})),
     strip(g),i.description?el('p',{className:'desc',textContent:i.description}):null,compare(i),
     el('dl',{},...row('الغرفة',roomName(i.room)),...row('العنصر',i.element),...row('المصدر',i.source),...row('التاريخ',fmtDate(i.date)),...row('المسؤول',i.assignee),...row('تاريخ الاستحقاق',fmtDate(i.due)),...row('آخر تحديث',i.updated&&i.updated.slice(0,10)!==i.date?fmtDate(i.updated):'')),
     note?el('p',{className:'note',textContent:note}):null,

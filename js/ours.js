@@ -6,7 +6,7 @@
 // نجاح فتح الملف هو نفسه فحص كلمة المرور، فلا يُنشر لها hash منفصل.
 import {fold} from './util.js';
 import {S} from './store.js';
-const FILE='data/ours.enc',DIR='data/ours/',K_SID='marsia-sid',AAD='marsia-ours',te=new TextEncoder();
+const FILE='data/ours.enc',DIR='data/ours/',AAD='marsia-ours',te=new TextEncoder();
 export const O={key:null,data:null,draft:{},head:null};
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n)),hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -19,28 +19,28 @@ const parse=async(h,key)=>{const d=JSON.parse(new TextDecoder().decode(await ope
 const pack=async(d,h)=>{const[iv,ct]=await seal(te.encode(JSON.stringify(d)),AAD);return JSON.stringify({v:1,kdf:h.kdf,n:h.n,salt:h.salt,iv:b64(iv),ct:b64(ct)})+'\n'};
 const getHead=async()=>{const r=await fetch(FILE,{cache:'no-cache'});if(!r.ok)throw Error('ours');const h=await r.json();if(!h.salt||!h.ct)throw Error('ours');return h};
 
-// ---------- IndexedDB: مفتاح الجلسة (غير قابل للاستخراج)، والمسودة والصور مشفرة ----------
+// ---------- IndexedDB: مفتاح الجهاز (غير قابل للاستخراج، ويبقى حتى الخروج)، والمسودة والصور مشفرة ----------
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('marsia-ours',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const tx=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{let r;const t=d.transaction('kv',m);t.oncomplete=()=>{d.close();ok(r?.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)};try{r=f(t.objectStore('kv'))}catch(e){d.close();no(e)}})};
 // بعض المتصفحات تعلّق IndexedDB أحيانًا، فلا ننتظرها أكثر من 4 ثوانٍ
 const soon=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error('idb')),4000))]);
 const put=(k,v)=>soon(tx('readwrite',s=>s.put(v,k))),get=k=>soon(tx('readonly',s=>s.get(k))),del=k=>soon(tx('readwrite',s=>s.delete(k))),keys=()=>soon(tx('readonly',s=>s.getAllKeys()));
-const sid=()=>{let s=sessionStorage.getItem(K_SID);if(!s)sessionStorage.setItem(K_SID,s=hex(rnd(8)));return'key:'+s};
-/** مفاتيح ألسنة أُغلقت بدون خروج تُحذف بعد 12 ساعة */
-async function sweepKeys(){for(const k of await keys())if(k.startsWith('key:')){const v=await get(k);if(!v||Date.now()-v.t>432e5)await del(k)}}
+const KEY='key:me';
+/** مفاتيح النسخة القديمة (لكل لسان) */
+async function sweepKeys(){for(const k of await keys())if(k.startsWith('key:')&&k!==KEY)await del(k)}
 
 // ---------- الدخول والخروج ----------
 async function ready(){S.extra=hook;try{const d=await get('draft');O.draft=d?JSON.parse(new TextDecoder().decode(await open(d.iv,d.ct,'draft'))):{}}catch{O.draft={}}
   prune();sweepKeys().catch(()=>{});await sweepImgs().catch(()=>{});S.onchange()}
 /** false: كلمة مرور خاطئة. خطأ: تعذّر الوصول للملف */
 export async function unlock(pw){const h=await getHead(),key=await derive(pw,h);let d;try{d=await parse(h,key)}catch{return false}
-  Object.assign(O,{key,data:d,head:h});try{await put(sid(),{k:key,t:Date.now()})}catch(e){console.warn('لم يُحفظ مفتاح الجلسة',e)}await ready();return true}
-/** بعد إعادة التحميل. false: يلزم إدخال كلمة المرور من جديد */
-export async function resume(){let v;try{v=await get(sid())}catch{}if(!v?.k||Date.now()-v.t>432e5)return false;O.key=v.k;
+  Object.assign(O,{key,data:d,head:h});try{await put(KEY,{k:key})}catch(e){console.warn('لم يُحفظ المفتاح على الجهاز',e)}await ready();return true}
+/** عند كل فتح. false: يلزم إدخال كلمة المرور (خروج سابق، أو تغيّرت كلمة المرور) */
+export async function resume(){let v;try{v=await get(KEY)}catch{}if(!v?.k)return false;O.key=v.k;
   try{await load()}catch(e){if(e.name==='OperationError'){await lock();return false}}await ready();return true}
 /** ترجع البيانات، وتعيد المحاولة إن فشل التحميل وقت الدخول */
 export async function load(){if(O.data)return O.data;const h=await getHead(),d=await parse(h,O.key);O.head=h;return O.data=d}
-export async function lock(){for(const u of urls.values())u.then(URL.revokeObjectURL).catch(()=>{});urls.clear();Object.assign(O,{key:null,data:null,draft:{},head:null});S.extra=null;const k=sid();sessionStorage.removeItem(K_SID);try{await del(k)}catch{}}
+export async function lock(){for(const u of urls.values())u.then(URL.revokeObjectURL).catch(()=>{});urls.clear();Object.assign(O,{key:null,data:null,draft:{},head:null});S.extra=null;try{await del(KEY)}catch{}}
 export const sunModel=async()=>JSON.parse(JSON.stringify((await load()).sun.model));
 
 // ---------- الصور المشفرة ----------
